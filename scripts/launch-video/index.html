@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080" />
+  <title>OpenScience Launch</title>
+  <style>
+    @font-face {
+      font-family: "Inter";
+      src: url("file:///usr/share/fonts/truetype/macos/Inter-Medium.ttf");
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "Inter";
+      src: url("file:///usr/share/fonts/truetype/macos/Inter-Bold.ttf");
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #0b0e14;
+      color: #d5dee5;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .stage {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(88, 212, 196, 0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 80% 80%, rgba(47, 221, 102, 0.05) 0%, transparent 50%),
+        #0b0e14;
+    }
+
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(28, 34, 48, 0.35) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(28, 34, 48, 0.35) 1px, transparent 1px);
+      background-size: 64px 64px;
+      opacity: 0.35;
+      mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 20%, transparent 80%);
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 120px 160px;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      text-align: center;
+    }
+
+    .scene.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .scene.exit {
+      opacity: 0;
+      transform: translateY(-16px);
+    }
+
+    .logo-wrap {
+      margin-bottom: 36px;
+    }
+
+    .logo-wrap svg {
+      width: 120px;
+      height: 120px;
+      filter: drop-shadow(0 0 32px rgba(88, 212, 196, 0.35));
+    }
+
+    h1 {
+      font-size: 96px;
+      font-weight: 700;
+      letter-spacing: -2px;
+      color: #58d4c4;
+      margin-bottom: 20px;
+    }
+
+    .tagline {
+      font-size: 42px;
+      font-weight: 400;
+      color: #9ca3af;
+      max-width: 1200px;
+      line-height: 1.35;
+    }
+
+    .headline {
+      font-size: 64px;
+      font-weight: 700;
+      color: #e8eef3;
+      margin-bottom: 32px;
+      letter-spacing: -1px;
+    }
+
+    .subhead {
+      font-size: 34px;
+      color: #9ca3af;
+      max-width: 1300px;
+      line-height: 1.45;
+      margin-bottom: 40px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+      max-width: 1400px;
+    }
+
+    .pill {
+      background: rgba(13, 17, 23, 0.85);
+      border: 1px solid #1c2230;
+      border-radius: 999px;
+      padding: 14px 28px;
+      font-size: 26px;
+      color: #d5dee5;
+      white-space: nowrap;
+    }
+
+    .pill.accent {
+      border-color: rgba(88, 212, 196, 0.4);
+      color: #58d4c4;
+      box-shadow: 0 0 20px rgba(88, 212, 196, 0.08);
+    }
+
+    .columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      width: 100%;
+      max-width: 1400px;
+      text-align: left;
+    }
+
+    .card {
+      background: rgba(13, 17, 23, 0.75);
+      border: 1px solid #1c2230;
+      border-radius: 16px;
+      padding: 36px 40px;
+    }
+
+    .card h3 {
+      font-size: 30px;
+      color: #58d4c4;
+      margin-bottom: 16px;
+    }
+
+    .card p {
+      font-size: 24px;
+      color: #9ca3af;
+      line-height: 1.5;
+    }
+
+    .footer-note {
+      position: absolute;
+      bottom: 48px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 22px;
+      color: #6b7280;
+      letter-spacing: 0.02em;
+    }
+
+    .progress {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #58d4c4, #2fdd66);
+      width: 0%;
+      transition: width 0.1s linear;
+    }
+
+    .version {
+      font-size: 28px;
+      color: #58d4c4;
+      margin-top: 24px;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="grid-bg"></div>
+
+    <!-- Scene 1: Title -->
+    <div class="scene" data-scene="0">
+      <div class="logo-wrap">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+          <defs>
+            <linearGradient id="orbital" x1="8" y1="8" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#58d4c4"/>
+              <stop offset="1" stop-color="#2fdd66"/>
+            </linearGradient>
+          </defs>
+          <path d="M11 29.5C11 19.8 17.1 12 24.7 12c6.1 0 11 5 11 11.2 0 8.7-8.8 15.2-17.5 15.2-4.4 0-7.2-2.2-7.2-5.6 0-6.3 9.2-12.8 19.9-12.8" fill="none" stroke="url(#orbital)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+          <path d="M19 22.5 24.5 19l5.1 6.4" fill="none" stroke="#58d4c4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+          <circle cx="19" cy="22.5" r="3.5" fill="#0d1117" stroke="#58d4c4" stroke-width="2.5"/>
+          <circle cx="24.5" cy="19" r="3.5" fill="#0d1117" stroke="#2fdd66" stroke-width="2.5"/>
+          <circle cx="29.6" cy="25.4" r="3.5" fill="#0d1117" stroke="#58d4c4" stroke-width="2.5"/>
+        </svg>
+      </div>
+      <h1>OpenScience</h1>
+      <p class="tagline">An open-source scientific AI workbench</p>
+      <p class="version">v0.3.1 · MIT License</p>
+    </div>
+
+    <!-- Scene 2: What it is -->
+    <div class="scene" data-scene="1">
+      <p class="headline">An open alternative to proprietary research assistants</p>
+      <p class="subhead">A local desktop app — Tauri shell, React UI, and Python sidecar — that connects your model to real scientific data and compute.</p>
+    </div>
+
+    <!-- Scene 3: Databases -->
+    <div class="scene" data-scene="2">
+      <p class="headline">25 scientific tools</p>
+      <p class="subhead">Free, no-auth public APIs — structures, genomics, chemistry, and literature.</p>
+      <div class="pill-row">
+        <span class="pill accent">UniProt</span>
+        <span class="pill accent">PDB</span>
+        <span class="pill accent">AlphaFold</span>
+        <span class="pill accent">ChEMBL</span>
+        <span class="pill accent">Ensembl</span>
+        <span class="pill accent">ClinVar</span>
+        <span class="pill accent">PubMed</span>
+        <span class="pill accent">Crossref</span>
+        <span class="pill">+ 17 more</span>
+      </div>
+    </div>
+
+    <!-- Scene 4: Viewers & code -->
+    <div class="scene" data-scene="3">
+      <p class="headline">Visualize and compute</p>
+      <div class="columns">
+        <div class="card">
+          <h3>Built-in viewers</h3>
+          <p>3D proteins (NGL), genome tracks (FASTA/GC), chemical structures (RDKit), and figures from code.</p>
+        </div>
+        <div class="card">
+          <h3>Code execution</h3>
+          <p>Run Python or R locally, over SSH, or on Slurm. Draft manuscripts with real citations — export Markdown, LaTeX, or PDF.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scene 5: Reproducibility -->
+    <div class="scene" data-scene="4">
+      <p class="headline">Every exchange is a Run</p>
+      <p class="subhead">Manifest, conversation, and SHA-256 outputs saved to disk. An automated reviewer fact-checks claims against tool results.</p>
+      <div class="pill-row">
+        <span class="pill accent">manifest.json</span>
+        <span class="pill accent">conversation.json</span>
+        <span class="pill accent">outputs/</span>
+        <span class="pill accent">review.json</span>
+      </div>
+    </div>
+
+    <!-- Scene 6: BYOM + platform -->
+    <div class="scene" data-scene="5">
+      <p class="headline">Bring your own model</p>
+      <p class="subhead">Any OpenAI-compatible endpoint — OpenAI, Ollama, vLLM, Groq, OpenRouter, and more. Pair with a local model for zero paid API keys.</p>
+      <div class="pill-row" style="margin-top: 16px;">
+        <span class="pill accent">macOS Apple Silicon</span>
+        <span class="pill">Signed &amp; notarized</span>
+      </div>
+    </div>
+
+    <div class="footer-note">github.com/virajshoor/openscience</div>
+    <div class="progress" id="progress"></div>
+  </div>
+
+  <script>
+    // Scene timing in ms — total ~30s
+    const SCENES = [
+      { id: 0, start: 0,    duration: 5000 },
+      { id: 1, start: 5000, duration: 4500 },
+      { id: 2, start: 9500, duration: 5000 },
+      { id: 3, start: 14500, duration: 5500 },
+      { id: 4, start: 20000, duration: 5000 },
+      { id: 5, start: 25000, duration: 5000 },
+    ];
+    const TOTAL_MS = 30000;
+
+    const scenes = document.querySelectorAll(".scene");
+    const progress = document.getElementById("progress");
+    let currentScene = -1;
+
+    function updateScene(t) {
+      const active = SCENES.find(s => t >= s.start && t < s.start + s.duration);
+      const sceneId = active ? active.id : -1;
+
+      if (sceneId !== currentScene) {
+        scenes.forEach((el, i) => {
+          el.classList.remove("active", "exit");
+          if (i === sceneId) el.classList.add("active");
+          else if (i === currentScene) el.classList.add("exit");
+        });
+        currentScene = sceneId;
+      }
+
+      progress.style.width = `${(t / TOTAL_MS) * 100}%`;
+    }
+
+  </script>
+</body>
+</html>
